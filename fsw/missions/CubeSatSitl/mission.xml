@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This file defines the CubeSatSitl mission.
+
+    A mission is a collection of deployment instances and a description of the
+    assets they run on. The deployment instances in a mission can be built and
+    executed on target hardware.
+
+    Copyright (c) Bright Ascension Ltd, 2026
+    Licensed Material - Property of Bright Ascension Ltd
+-->
+<ModelElement xmlns="http://www.brightascension.com/schemas/gen1/model"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Mission name="CubeSatSitl">
+    <!-- Note: The order of the tags is important and should not be changed. -->
+    <Description>
+      The CubeSatSitl mission.
+    </Description>
+    <Assets>
+      <Asset name="LinuxAsset" type="generic.BasicLinuxAsset"/>
+    </Assets>
+    <Targets>
+      <Target name="CubeSatSitl" deploymentType="CubeSatSitl" hostAsset="LinuxAsset" hostName="LinuxProcess">
+        <Deployments>
+          <Deployment name="Default">
+            <Architecture>
+              <Board name="Linux"/>
+              <OSAL name="Pthreads"/>
+            </Architecture>
+            <BuildConfig name="LinuxPthreads"/>
+          </Deployment>
+        </Deployments>
+      </Target>
+    </Targets>
+  </Mission>
+</ModelElement>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This file defines the ElodinSimBridge component type.
+
+    Component types are reusable pieces of software functionality which can be
+    instantiated within deployment types.
+
+    Copyright (c) Bright Ascension Ltd, 2026
+    Licensed Material - Property of Bright Ascension Ltd
+-->
+<ModelElement xmlns="http://www.brightascension.com/schemas/gen1/model"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ComponentType name="ElodinSimBridge">
+    <!-- Component Imports -->
+    <!-- Exceptions (Status Codes) -->
+    <!-- Events -->
+    <!-- Required Components -->
+    <!-- Services (Provided and Required) -->
+    <Services>
+      <Provided>
+        <Service name="data" type="io.MAS">
+          <Description>
+            Memory access service backed by the Elodin lockstep UDP bridge.
+          </Description>
+        </Service>
+      </Provided>
+    </Services>
+    <!-- Tasks -->
+    <Tasks>
+      <PeriodicTask name="exchange" defaultPeriod="0.008333333333">
+        <Description>
+          Maintain the bridge and publish an actuator packet when no controller
+          has explicitly completed the current cycle.
+        </Description>
+      </PeriodicTask>
+    </Tasks>
+    <!-- Actions -->
+    <!-- Parameters -->
+    <!-- Implementation -->
+  </ComponentType>
+</ModelElement>

@@ -1,0 +1,19 @@
+/.venv/
+/context/
+/__pycache__/
+*.pyc
+
+# Flightkit build artifacts
+/fsw/.hfk/
+/fsw/generated/
+/fsw/output/
+
+# Elodin run/export artifacts
+/*_db*/
+/dbs/
+/sim/__pycache__/
+/tests/__pycache__/
+
+# Local generated plots/logs
+/detumble_run.csv
+/rate_vs_time.png

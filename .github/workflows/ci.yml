@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Sync Python dependencies
+        run: uv sync
+      - name: Run Python tests
+        run: uv run pytest
+
+  flightkit-build:
+    runs-on: ubuntu-22.04
+    if: false
+    steps:
+      - run: |
+          echo "Flightkit is proprietary and must be installed on the runner."
+          echo "Run locally: bash scripts/build_fsw.sh"

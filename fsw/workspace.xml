@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This file defines the elodin workspace.
+
+    A workspace is a directory containing a collection of GenOne artefacts,
+    including model definitions written in XML and source code written in the
+    workspace's target language.
+
+    Copyright (c) Bright Ascension Ltd, 2026
+    Licensed Material - Property of Bright Ascension Ltd
+-->
+<ModelElement xmlns="http://www.brightascension.com/schemas/gen1/model"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Workspace name="fsw" language="C" toolingVersion="4.1.1">
+    <Dependencies>
+      <Bundle name="FlightkitFoundation">
+        <Version major="7" minor="1" patch="0"/>
+      </Bundle>
+    </Dependencies>
+  </Workspace>
+</ModelElement>

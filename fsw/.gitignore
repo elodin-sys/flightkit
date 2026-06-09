@@ -1,0 +1,4 @@
+.hfk/
+generated/
+library/**/*.template.c
+output/

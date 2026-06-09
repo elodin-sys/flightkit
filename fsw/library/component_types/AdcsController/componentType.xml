@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This file defines the AdcsController component type.
+
+    Component types are reusable pieces of software functionality which can be
+    instantiated within deployment types.
+
+    Copyright (c) Bright Ascension Ltd, 2026
+    Licensed Material - Property of Bright Ascension Ltd
+-->
+<ModelElement xmlns="http://www.brightascension.com/schemas/gen1/model"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ComponentType name="AdcsController">
+    <!-- Component Imports -->
+    <!-- Exceptions (Status Codes) -->
+    <!-- Events -->
+    <!-- Required Components -->
+    <!-- Services (Provided and Required) -->
+    <Services>
+      <Required>
+        <Service name="sensorBus" type="io.MAS">
+          <Description>
+            Register-style access to simulated sensors and reaction-wheel
+            actuator commands.
+          </Description>
+        </Service>
+      </Required>
+    </Services>
+    <!-- Tasks -->
+    <Tasks>
+      <PeriodicTask name="control" defaultPeriod="0.008333333333">
+        <Description>
+          Run one ADCS control iteration.
+        </Description>
+      </PeriodicTask>
+    </Tasks>
+    <!-- Actions -->
+    <!-- Parameters -->
+    <!-- Implementation -->
+  </ComponentType>
+</ModelElement>
